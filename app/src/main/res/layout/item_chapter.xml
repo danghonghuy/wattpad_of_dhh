@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sử dụng MaterialCardView làm gốc là lựa chọn tuyệt vời cho các item trong danh sách.
+    Nó cung cấp sẵn elevation, corner radius, và hiệu ứng ripple.
+-->
+<com.google.android.material.card.MaterialCardView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginVertical="@dimen/spacing_small"
+        app:cardCornerRadius="@dimen/corner_radius_medium"
+        app:cardElevation="@dimen/elevation_small">
+    <!--
+        LƯU Ý: Không cần `app:rippleColor` vì MaterialCardView đã có hiệu ứng ripple
+        đẹp mắt mặc định khi đặt `android:clickable="true"` và `android:focusable="true"`.
+        Cũng không cần LinearLayout bên trong vì ConstraintLayout linh hoạt hơn.
+    -->
+
+    <!--
+        Sử dụng ConstraintLayout thay vì LinearLayout để có cấu trúc phẳng hơn
+        và linh hoạt hơn trong việc sắp xếp các thành phần trong tương lai.
+    -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/spacing_large"
+            android:paddingVertical="@dimen/spacing_medium_plus">
+
+        <TextView
+                android:id="@+id/tv_chapter_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Chương 101: Đại chiến bắt đầu - Một cái tên chương rất rất rất dài để kiểm tra ellipsize" />
+
+        <!--
+            Sử dụng `drawableStart` để đặt icon ngôi sao, hiệu quả hơn việc dùng
+            một TextView riêng cho icon.
+        -->
+        <TextView
+                android:id="@+id/tv_chapter_rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:drawablePadding="@dimen/spacing_small"
+                android:gravity="center_vertical"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone"
+
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_chapter_title"
+                tools:text="4.7"
+                tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

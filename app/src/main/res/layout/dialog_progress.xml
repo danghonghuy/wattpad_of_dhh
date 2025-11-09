@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="24dp">
+
+    <!-- Dòng TextView tiêu đề chính -->
+    <TextView
+            android:id="@+id/progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đang chuẩn bị xuất file..."
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+    <!-- Dòng TextView hiển thị chi tiết (ví dụ: 15/100) -->
+    <TextView
+            android:id="@+id/progress_detail_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vui lòng chờ"
+            android:textSize="14sp"
+            android:layout_gravity="end"
+            android:layout_marginBottom="8dp"/>
+
+    <!-- Thanh ProgressBar ngang -->
+    <ProgressBar
+            android:id="@+id/progress_bar_horizontal"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="false"
+            android:max="100" /> <!-- Giá trị max sẽ được cập nhật trong code -->
+
+</LinearLayout>

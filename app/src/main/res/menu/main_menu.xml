@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+            android:id="@+id/action_search_user"
+            android:title="Tìm kiếm"
+            android:icon="@drawable/ic_search"
+            app:actionViewClass="androidx.appcompat.widget.SearchView"
+            app:showAsAction="ifRoom|collapseActionView" />
+
+
+    <item
+            android:id="@+id/action_interactive_story"
+            android:title="Truyện Ký Ảo"
+            android:icon="@drawable/ic_gamepad"
+    app:showAsAction="ifRoom"
+            android:visible="false"/>
+
+
+    <item
+            android:id="@+id/action_admin_login"
+            android:title="Admin Login"
+            android:icon="@drawable/ic_admin"
+            app:showAsAction="ifRoom"/>
+    <item
+            android:id="@+id/action_settings"
+            android:title="Cài đặt"
+            android:icon="@drawable/ic_settings"
+            app:showAsAction="ifRoom" />
+</menu>

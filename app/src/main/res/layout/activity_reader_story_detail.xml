@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ConstraintLayout là lựa chọn xuất sắc cho màn hình này,
+    cho phép quản lý các trạng thái (loading, empty, content) một cách hiệu quả.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ReaderStoryDetailActivity">
+
+    <!-- 1. Thanh ứng dụng (App Bar) -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                tools:subtitle="100 chương"
+                tools:title="Tên một cuốn truyện" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!--
+        2. Vùng nội dung chính.
+        Sử dụng một FrameLayout để chứa các trạng thái khác nhau.
+        Điều này giúp nhóm các view liên quan và có thể áp dụng hiệu ứng chuyển đổi (transition) dễ dàng hơn.
+    -->
+    <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Danh sách chương -->
+        <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/chaptersRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingVertical="@dimen/spacing_medium"
+                tools:listitem="@layout/item_chapter" />
+
+        <!-- Trạng thái rỗng -->
+        <TextView
+                android:id="@+id/textViewEmptyChapters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/story_detail_no_chapters"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?android:attr/textColorSecondary"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+    </FrameLayout>
+
+    <!--
+        3. Vòng xoay tải dữ liệu.
+        Đặt ở cấp cao nhất để có thể che toàn bộ nội dung (bao gồm cả vùng FrameLayout ở trên)
+        nếu cần, nhưng vẫn nằm dưới Toolbar.
+    -->
+    <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/appBarLayout"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

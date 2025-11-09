@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sử dụng LinearLayout ở đây là hợp lý vì giao diện có cấu trúc từ trên xuống dưới rõ ràng.
+    Trong trường hợp này, nó hiệu quả và dễ đọc hơn ConstraintLayout.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:id="@+id/readerContainer"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              tools:context=".ReaderChapterContentActivity">
+
+    <!-- 1. Thanh ứng dụng (App Bar) -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:title="">
+            <!--
+                Vùng chọn chương tùy chỉnh, đặt ở trung tâm Toolbar.
+                Hành xử như một nút bấm để mở danh sách chương.
+            -->
+            <LinearLayout
+                    android:id="@+id/chapter_selector_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/spacing_large">
+
+                <TextView
+                        android:id="@+id/toolbar_chapter_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxWidth="@dimen/reader_title_max_width"
+                        android:singleLine="true"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="Chương 999: Hồi Kết" />
+
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="@dimen/spacing_small"
+                        android:contentDescription="@string/reader_select_chapter_description"
+                        android:src="@drawable/ic_arrow_drop_down"
+                        app:tint="?attr/colorOnSurface" />
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!--
+        2. Vùng Nội dung truyện
+        Sử dụng NestedScrollView để tương thích với AppBarLayout.
+        layout_weight="1" để nó chiếm toàn bộ không gian còn lại.
+    -->
+    <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <TextView
+                android:id="@+id/tvChapterContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="@dimen/reader_content_line_spacing"
+                android:padding="@dimen/spacing_xlarge"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textIsSelectable="true"
+        tools:text="Nội dung chương truyện sẽ được hiển thị ở đây..." />
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!--
+        3. Thanh điều hướng chương (Trước/Sau)
+        Nằm cố định ở cuối màn hình.
+    -->
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_medium">
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPrevious"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_small"
+                android:layout_weight="1"
+                android:text="@string/reader_previous_chapter" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNext"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_small"
+                android:layout_weight="1"
+                android:text="@string/reader_next_chapter" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+            android:id="@+id/action_comments_and_rating"
+            android:icon="@drawable/ic_comment"
+            android:title="Bình luận và Đánh giá"
+            app:showAsAction="ifRoom" />
+
+    <!-- === NÚT ĐỌC ĐÃ ĐƯỢC CHUYỂN LÊN ĐÂY === -->
+    <item
+            android:id="@+id/action_text_to_speech"
+            android:icon="@drawable/ic_speaker_on"
+            android:title="Đọc thành tiếng"
+            app:showAsAction="always" /> <!-- Luôn luôn hiển thị -->
+
+    <!-- === MENU HỎI ĐÁP CÙNG AI === -->
+    <item
+            android:id="@+id/action_ai_assistant"
+            android:icon="@drawable/ic_smart_toy"
+            android:title="Hỏi đáp cùng AI"
+            app:showAsAction="ifRoom" />
+
+    <item
+            android:id="@+id/action_select_theme"
+            android:icon="@drawable/ic_palette"
+            android:title="Chọn giao diện"
+            app:showAsAction="ifRoom"/>
+
+    <item
+            android:id="@+id/action_display_settings"
+            android:icon="@drawable/ic_settings"
+            android:title="Cài đặt hiển thị"
+            app:showAsAction="ifRoom" />
+
+    <!-- Các item ít quan trọng hơn có thể để ở dưới -->
+    <item
+            android:id="@+id/action_export_content"
+            android:icon="@drawable/ic_menu_share"
+            android:title="Xuất nội dung"
+            app:showAsAction="never" />
+    <item
+            android:id="@+id/action_tts_settings"
+            android:title="Cài đặt giọng đọc"
+            app:showAsAction="never" />
+
+</menu>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                                   xmlns:app="http://schemas.android.com/apk/res-auto"
+                                                   xmlns:tools="http://schemas.android.com/tools"
+                                                   android:layout_width="match_parent"
+                                                   android:layout_height="300dp"
+                                                   android:layout_margin="8dp"
+                                                   app:cardCornerRadius="12dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <!-- ẢNH BÌA -->
+        <ImageView
+                android:id="@+id/imageViewCover"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="Ảnh bìa truyện"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+        <!-- LỚP PHỦ GRADIENT -->
+        <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/gradient_overlay"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- KHỐI CHỮ -->
+        <LinearLayout
+                android:id="@+id/text_content_block"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:gravity="bottom"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                    android:id="@+id/textViewStoryTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    tools:text="Đây Là Một Cái Tên Truyện Siêu Đẹp Và Rất Dài Để Kiểm Tra" />
+
+            <!-- Hàng 1: Đánh giá và Số chương (Giữ nguyên) -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical">
+                <!-- Phần Rating -->
+                <TextView
+                        android:id="@+id/textViewStoryRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_star_filled"
+                        android:drawablePadding="4dp"
+                        android:gravity="center"
+                        android:textColor="#E0E0E0"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        tools:text="4.5" />
+                <!-- Dấu ngăn cách -->
+                <View
+                        android:layout_width="1dp"
+                        android:layout_height="12dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="#80FFFFFF"/>
+                <!-- Phần Số chương -->
+                <TextView
+                        android:id="@+id/textViewChapterCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#E0E0E0"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        tools:text="150 chương" />
+            </LinearLayout>
+
+            <!-- ====================================================== -->
+            <!--   PHẦN ĐÃ SỬA: TÁCH LƯỢT XEM VÀ CẬP NHẬT RA 2 HÀNG     -->
+            <!-- ====================================================== -->
+
+            <!-- Hàng 2: Chỉ còn Lượt xem -->
+            <TextView
+                    android:id="@+id/textViewViewCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="#E0E0E0"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    tools:text="Lượt xem: 1.2M" />
+
+            <!-- Hàng 3: Chỉ còn Ngày cập nhật -->
+            <TextView
+                    android:id="@+id/textViewTimestamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#B0B0B0"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    tools:text="Cập nhật: Mới đây" />
+
+        </LinearLayout>
+
+        <!-- BADGE (Giữ nguyên) -->
+        <TextView
+                android:id="@+id/badgeNewChapters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/badge_background"
+                android:elevation="4dp"
+                android:gravity="center"
+                android:minWidth="24dp"
+                android:minHeight="24dp"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="20"
+                tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

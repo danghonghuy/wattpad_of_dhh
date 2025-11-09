@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="24dp">
+
+    <TextView
+            android:id="@+id/tv_dialog_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đánh giá"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"/>
+
+    <!-- Khu vực tóm tắt và đánh giá của user -->
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+        <!-- Cột điểm trung bình -->
+        <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+            <TextView
+                    android:id="@+id/tv_dialog_average_rating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="4.5"
+                    android:textAppearance="?attr/textAppearanceDisplayMedium"
+                    android:textStyle="bold"/>
+            <TextView
+                    android:id="@+id/tv_dialog_rating_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="120 ratings"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"/>
+        </LinearLayout>
+
+        <!-- Cột chi tiết các thanh progress bar -->
+        <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="24dp">
+
+            <!-- Row 5 sao -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5"/>
+                <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_star" app:tint="?attr/colorOnSurfaceVariant" android:layout_marginStart="2dp"/>
+                <ProgressBar android:id="@+id/progress_5_star" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="8dp" android:layout_marginStart="8dp" tools:progress="70" android:progressTint="?attr/colorPrimary"/>
+            </LinearLayout>
+            <!-- Row 4 sao -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="2dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4"/>
+                <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_star" app:tint="?attr/colorOnSurfaceVariant" android:layout_marginStart="2dp"/>
+                <ProgressBar android:id="@+id/progress_4_star" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="8dp" android:layout_marginStart="8dp" tools:progress="15" android:progressTint="?attr/colorPrimary"/>
+            </LinearLayout>
+            <!-- Thêm các row cho 3, 2, 1 sao tương tự -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="2dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3"/><ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_star" app:tint="?attr/colorOnSurfaceVariant" android:layout_marginStart="2dp"/><ProgressBar android:id="@+id/progress_3_star" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="8dp" android:layout_marginStart="8dp" tools:progress="5" android:progressTint="?attr/colorPrimary"/></LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="2dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2"/><ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_star" app:tint="?attr/colorOnSurfaceVariant" android:layout_marginStart="2dp"/><ProgressBar android:id="@+id/progress_2_star" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="8dp" android:layout_marginStart="8dp" tools:progress="5" android:progressTint="?attr/colorPrimary"/></LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="2dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1"/><ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_star" app:tint="?attr/colorOnSurfaceVariant" android:layout_marginStart="2dp"/><ProgressBar android:id="@+id/progress_1_star" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="8dp" android:layout_marginStart="8dp" tools:progress="5" android:progressTint="?attr/colorPrimary"/></LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"/>
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Để lại đánh giá của bạn"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:layout_gravity="center_horizontal"/>
+
+    <RatingBar
+            android:id="@+id/dialogRatingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:numStars="5"
+            android:stepSize="1" />
+
+</LinearLayout>

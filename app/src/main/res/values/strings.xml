@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Wattpad of Dhh</string>
+    <string name="library_title">Kho Truyện</string>
+    <string name="library_empty_state_message">Kho truyện đang chờ được lấp đầy...</string>
+    <string name="reader_previous_chapter">Chương Trước</string>
+    <string name="reader_next_chapter">Chương Kế</string>
+    <string name="reader_select_chapter_description">Chọn chương truyện</string>
+    <string name="story_detail_no_chapters">Truyện này chưa có chương nào cả.</string>
+</resources>

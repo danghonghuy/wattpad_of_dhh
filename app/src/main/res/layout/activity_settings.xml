@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sử dụng CoordinatorLayout để dễ dàng tích hợp các hành vi cuộn sau này -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".SettingsActivity">
+
+    <!-- AppBarLayout và MaterialToolbar thay thế cho TextView làm toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar_settings"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:title="Cài đặt Giao diện"
+                app:navigationIcon="@drawable/ic_arrow_back" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Nội dung chính được đặt trong NestedScrollView để hoạt động tốt với AppBarLayout -->
+    <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp">
+
+            <!-- == NHÓM CÀI ĐẶT GIAO DIỆN == -->
+            <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Giao diện ứng dụng"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorPrimary"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"/>
+
+            <!-- Cài đặt Chế độ Sáng/Tối -->
+            <!-- Bố cục dạng "preference": Title bên trái, summary bên dưới, control bên phải -->
+            <RelativeLayout
+                    android:id="@+id/setting_app_theme"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentStart="true">
+
+                    <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Chế độ"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"/>
+
+                    <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_current_theme_summary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="Theo hệ thống"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?android:attr/textColorSecondary"/>
+                </LinearLayout>
+
+                <!-- (Trong code Java/Kotlin, bạn sẽ hiện Dialog có RadioGroup khi người dùng nhấn vào đây) -->
+            </RelativeLayout>
+
+
+            <!-- == NHÓM CÀI ĐẶT MÀU SẮC == -->
+            <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Màu sắc"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorPrimary"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"/>
+
+            <!-- Tùy chọn bật/tắt màu động (Material You) cho Android 12+ -->
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switch_dynamic_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sử dụng màu từ hình nền (Android 12+)"
+                    android:padding="16dp"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"/>
+
+            <!-- Cài đặt Màu chủ đạo -->
+            <RelativeLayout
+                    android:id="@+id/setting_primary_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@+id/color_preview_container"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="16dp">
+
+                    <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Màu chủ đạo tùy chỉnh"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"/>
+
+                    <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_current_color_summary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="Mặc định"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?android:attr/textColorSecondary"/>
+                </LinearLayout>
+
+                <!-- Khung xem trước màu sắc, dùng CardView để có hình tròn đẹp mắt -->
+                <androidx.cardview.widget.CardView
+                        android:id="@+id/color_preview_container"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="2dp"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true">
+
+                    <View
+                            android:id="@+id/view_dynamic_color_preview"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?attr/colorPrimary"/>
+                </androidx.cardview.widget.CardView>
+            </RelativeLayout>
+
+            <!-- Nút reset được thiết kế lại theo style TextButton, ít gây chú ý hơn -->
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_reset_dynamic_color"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="16dp"
+                    android:text="Dùng màu mặc định"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

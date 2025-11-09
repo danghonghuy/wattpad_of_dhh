@@ -1,0 +1,23 @@
+[
+  {
+    "id": "beginner_sword",
+    "name": "Kiếm Tân Thủ",
+    "description": "Một thanh kiếm sắt đơn giản...",
+    "type": "WEAPON_SWORD",
+    "rarity": "COMMON",
+    "level": 1,
+    "statBonuses": { "physicalAttack": 5 },
+    "value": 10,
+    "durability": 100,
+    "maxDurability": 100
+  },
+  {
+    "id": "healing_herb",
+    "name": "Hồi Huyết Thảo",
+    "description": "Loại cỏ dại phổ biến...",
+    "type": "CONSUMABLE_PILL",
+    "rarity": "COMMON",
+    "specialEffects": [{ "type": "HEAL_HP", "value": 25.0 }],
+    "value": 5
+  }
+]

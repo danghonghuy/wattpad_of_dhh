@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GIẢI PHÁP CUỐI CÙNG - HÌNH VUÔNG BO GÓC VỚI KHOẢNG GIỮA TRONG SUỐT VÀ VIỀN ĐEN MỜ
+    - Không cần viền sáng (glow)
+    - Chỉ cần hiệu ứng vignette tạo "vùng an toàn" trong suốt ở giữa với viền đen mờ
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- LỚP CHÍNH: HIỆU ỨNG VIGNETTE VỚI "VÙNG AN TOÀN" -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <!--
+                CHÌA KHÓA: SỬ DỤNG GRADIENT RADIAL
+                - startColor và centerColor: trong suốt (tạo vùng an toàn ở giữa)
+                - endColor: đen mờ (tạo viền đen mờ xung quanh)
+                - gradientRadius: điều chỉnh kích thước vùng trong suốt
+            -->
+            <gradient
+                    android:type="radial"
+                    android:gradientRadius="60%p"
+                    android:centerX="0.5"
+                    android:centerY="0.5"
+                    android:startColor="#00000000"
+                    android:centerColor="#00000000"
+                    android:endColor="#80000000" />
+        </shape>
+    </item>
+
+</layer-list>

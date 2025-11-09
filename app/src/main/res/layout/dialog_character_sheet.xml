@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="#2C2C2C"
+        app:cardCornerRadius="16dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#555555">
+
+    <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+            <!-- Tiêu đề và nút đóng -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+
+                <TextView
+                        android:id="@+id/textViewDialogTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Thông Tin Nhân Vật"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"/>
+
+                <ImageButton
+                        android:id="@+id/buttonClose"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        app:tint="@android:color/darker_gray"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:contentDescription="Đóng" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Thông tin cơ bản -->
+            <TextView
+                    android:id="@+id/textViewCharacterName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#E0E0E0"
+                    android:textSize="20sp"
+                    tools:text="Lâm Phong - Luyện Khí Sơ Kỳ"/>
+
+            <TextView
+                    android:id="@+id/textViewLevelAndExp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#B0BEC5"
+                    android:textSize="16sp"
+                    tools:text="Tu vi: 120/1000 | EXP: 450"/>
+
+            <!-- Dòng kẻ ngang -->
+            <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#424242"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"/>
+
+            <!-- Chỉ số cơ bản (Dùng GridLayout cho gọn) -->
+            <TextView style="@style/SectionTitle" android:text="Chỉ Số Cơ Bản" />
+            <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:rowCount="4">
+                <TextView style="@style/StatLabel" android:text="Sức Mạnh:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewStrength" tools:text="15" />
+                <TextView style="@style/StatLabel" android:text="Thân Pháp:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewAgility" tools:text="18" />
+                <TextView style="@style/StatLabel" android:text="Thể Chất:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewConstitution" tools:text="20" />
+                <TextView style="@style/StatLabel" android:text="Trí Tuệ:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewIntelligence" tools:text="14" />
+                <TextView style="@style/StatLabel" android:text="Ngộ Tính:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewPerception" tools:text="22" />
+                <TextView style="@style/StatLabel" android:text="Cơ Duyên:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewLuck" tools:text="10" />
+                <TextView style="@style/StatLabel" android:text="Tâm Linh:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewSpirituality" tools:text="25" />
+                <TextView style="@style/StatLabel" android:text="Ý Chí:" />
+                <TextView style="@style/StatValue" android:id="@+id/textViewWillpower" tools:text="18" />
+            </GridLayout>
+
+            <View style="@style/Separator"/>
+
+            <!-- Trang bị -->
+            <TextView style="@style/SectionTitle" android:text="Trang Bị" />
+            <TextView style="@style/ListContent" android:id="@+id/textViewEquipmentList" tools:text="- Kiếm: Thiết Kiếm\n- Áo: Vải Bố" />
+
+            <View style="@style/Separator"/>
+
+            <!-- Kỹ năng -->
+            <TextView style="@style/SectionTitle" android:text="Kỹ Năng Đã Học" />
+            <TextView style="@style/ListContent" android:id="@+id/textViewSkillsList" tools:text="- Ngự Kiếm Thuật (Cấp 1)\n- Luyện Khí Quyết (Cấp 3)" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</com.google.android.material.card.MaterialCardView>

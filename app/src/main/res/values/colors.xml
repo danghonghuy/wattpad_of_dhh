@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bảng màu chủ đạo -->
+    <color name="red">#F44336</color>
+    <color name="pink">#E91E63</color>
+    <color name="purple">#9C27B0</color>
+    <color name="deep_purple">#673AB7</color>
+    <color name="indigo">#3F51B5</color>
+    <color name="blue">#2196F3</color>
+    <color name="light_blue">#03A9F4</color>
+    <color name="cyan">#00BCD4</color>
+    <color name="teal">#009688</color>
+    <color name="green">#4CAF50</color>
+    <color name="light_green">#8BC34A</color>
+    <color name="lime">#CDDC39</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="highlight_color">#B3FFEB3B</color>
+    <color name="amber">#FFC107</color>
+    <color name="orange">#FF9800</color>
+    <color name="deep_orange">#FF5722</color>
+    <color name="brown">#795548</color>
+    <color name="grey">#9E9E9E</color>
+    <color name="blue_grey">#FF80AB</color>
+    <color name="md_theme_primary">#F8BBD0</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#EADDFF</color>
+    <color name="md_theme_onPrimaryContainer">#21005D</color>
+    <color name="md_theme_secondary">#625B71</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#E8DEF8</color>
+    <color name="md_theme_onSecondaryContainer">#1D192B</color>
+    <color name="md_theme_tertiary">#7D5260</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#FFD8E4</color>
+    <color name="md_theme_onTertiaryContainer">#31111D</color>
+    <color name="md_theme_error">#B3261E</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#F9DEDC</color>
+    <color name="md_theme_onErrorContainer">#410E0B</color>
+    <color name="colorPrimaryDefault">#E91E63</color>
+    <color name="md_theme_background">#FFFBFE</color>
+    <color name="md_theme_onBackground">#1C1B1F</color>
+    <color name="md_theme_surface">#FFFBFE</color>
+    <color name="md_theme_onSurface">#1C1B1F</color>
+    <color name="md_theme_surfaceVariant">#E7E0EC</color>
+    <color name="md_theme_onSurfaceVariant">#49454F</color>
+    <color name="md_theme_outline">#79747E</color>
+    <color name="md_theme_shadow">#000000</color>
+    <color name="md_theme_inverseSurface">#313033</color>
+    <color name="md_theme_inverseOnSurface">#F4EFF4</color>
+    <color name="md_theme_inversePrimary">#D0BCFF</color>
+
+
+    <!-- Light: Nền sáng, chữ đậm -->
+    <color name="reader_light_bg">#FFFFFF</color>
+    <color name="reader_light_text">#222222</color>
+
+    <!-- Dark: Nền xám đen dịu, chữ xám sáng -->
+    <color name="reader_dark_bg">#181A20</color>
+    <color name="reader_dark_text">#E0E0E3</color>
+
+    <!-- Sepia: Nền vàng giấy, chữ nâu -->
+    <color name="reader_sepia_bg">#F7ECD9</color>
+    <color name="reader_sepia_text">#5E4637</color>
+
+    <!-- Eye Care: Nền nâu cam tối, chữ xám vàng ấm -->
+    <color name="reader_eye_care_bg">#2F2615</color>
+    <color name="reader_eye_care_text">#C2B49A</color>
+
+    <!-- Paper: Nền giấy cũ, chữ nâu tối -->
+    <color name="reader_paper_bg">#F6E5AD</color>
+    <color name="reader_paper_text">#0D0606</color>
+    <color name="reader_paper_line">#A68F79</color>
+    <!-- High Contrast: Nền đen, chữ vàng chanh -->
+    <color name="reader_high_contrast_bg">#000000</color>
+    <color name="reader_high_contrast_text">#FFD600</color>
+</resources>

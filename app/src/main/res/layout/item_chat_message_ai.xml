@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal"
+              android:gravity="start|bottom"
+              android:paddingVertical="4dp"
+              android:paddingStart="0dp"
+              android:paddingEnd="64dp">
+
+    <!-- Bạn có thể thêm ImageView cho avatar của AI ở đây nếu muốn -->
+    <!--
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_ai_assistant"
+        android:layout_marginEnd="8dp"/>
+    -->
+
+    <TextView
+            android:id="@+id/tv_chat_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chat_bubble_ai"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:paddingVertical="8dp"
+            android:paddingHorizontal="12dp"
+            android:text="Đây là câu trả lời của AI"/>
+</LinearLayout>

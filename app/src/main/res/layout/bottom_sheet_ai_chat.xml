@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:background="?attr/colorSurfaceContainer"
+              android:paddingTop="8dp">
+
+    <!-- 1. Thanh kéo và Tiêu đề -->
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    <TextView
+            android:id="@+id/tv_ai_chat_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:text="Hỏi Đáp Cùng AI"
+            android:layout_marginBottom="8dp"/>
+
+    <!-- 2. RecyclerView để hiển thị tin nhắn -->
+    <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view_ai_chat"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="16dp"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_chat_message_ai"/>
+
+    <!-- Vùng hiển thị "AI đang soạn..." -->
+    <LinearLayout
+            android:id="@+id/layout_ai_typing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorSize="20dp"
+                app:trackThickness="2dp" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="AI đang suy nghĩ..."
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textStyle="italic"/>
+    </LinearLayout>
+
+    <!-- 3. Thanh nhập liệu ở dưới cùng -->
+    <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:gravity="center_vertical">
+
+        <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_ai_chat_input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Hỏi AI về tình tiết truyện..."
+                android:inputType="textMultiLine"
+                android:maxLines="5"
+                android:background="@android:color/transparent"/>
+
+        <ImageButton
+                android:id="@+id/btn_ai_chat_send"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_send"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Gửi"
+                app:tint="?attr/colorPrimary"/>
+    </LinearLayout>
+
+</LinearLayout>
